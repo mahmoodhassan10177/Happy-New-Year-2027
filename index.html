@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<link rel="stylesheet" href="style.css">
+<meta name="claude:search"
+  content="A Happy New Year 2027 greeting website. Tap for fireworks, release sky lanterns, make a greeting card with names, see the 365 days of the year and keep a list of resolutions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+
+<button id="gate" type="button" aria-label="Open with sound">🧨</button>
+<button id="music" type="button" aria-pressed="false">🎵 Music off</button>
+<canvas id="boom" aria-hidden="true"></canvas>
+<button id="again" type="button">💥 Tap for sound blast</button>
+<header class="hero">
+  <canvas id="sky" aria-label="Tap the sky to launch fireworks"></canvas>
+  <div class="title wrap">
+    <h1>Happy New Year</h1>
+    <canvas id="ink" role="img" aria-label="2027"></canvas>
+    <form class="row sign" id="signForm"><input id="sign" maxlength="14" placeholder="Your name in sparks"
+        aria-label="Your name"><button>Light it up</button></form>
+    <p>Friday, 1 January<br>Tap the sky to launch fireworks</p>
+  </div>
+  <form class="controls wrap" id="wishForm">
+    <button type="button" id="show">🎬 Start the Grand Show</button>
+    <input id="wish" maxlength="30" placeholder="Write a wish on a lantern" aria-label="Your wish">
+    <button>Release lantern</button>
+    <button type="button" class="alt" id="pen" aria-pressed="false">✍️ Draw a firework</button>
+  </form>
+  <svg class="city" viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M0 100V62h40V40h35v30h25V52h30v-8h8v8h22v22h40V30h30v40h30V55h45c0-22 18-34 35-40 17 6 35 18 35 40h45V35h28v30h32V48h40v22h30V22h34v48h28V58h42V38h36v30h30V50h40v50Z" />
+  </svg>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Greeting card</h2>
+    <p>Add your friend's name and your own.</p>
+    <div class="row">
+      <input id="to" maxlength="30" placeholder="Their name" aria-label="Their name">
+      <input id="from" maxlength="30" placeholder="Your name" aria-label="Your name">
+    </div>
+    <div class="row photo">
+      <label for="pic">📷 Add a photo</label><input id="pic" type="file" accept="image/*">
+      <button id="nopic" type="button" class="alt" hidden>Remove photo</button>
+    </div>
+    <div class="card">
+      <img id="face" alt="Photo on the greeting card" hidden>
+      <div class="to" id="cTo"></div>
+      <p id="cMsg"></p>
+      <p id="cFrom"></p>
+    </div>
+    <div class="actions">
+      <button id="copy" type="button">Copy greeting</button>
+      <button id="next" type="button" class="alt">Another message</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>365 new days</h2>
+    <p id="count"></p>
+    <div class="days" id="days" aria-hidden="true"></div>
+  </section>
+
+  <section>
+    <h2>Resolutions for 2027</h2>
+    <p>Your list stays only in this browser.</p>
+    <form class="row" id="addForm">
+      <input id="goal" maxlength="80" placeholder="e.g. Read 10 pages a day" aria-label="New resolution">
+      <button>Add</button>
+    </form>
+    <ul id="list"></ul>
+  </section>
+  <footer>May the new year bring health, peace and laughter to your home.</footer>
+</main>
+  <script src="script.js"></script>
+</html>
